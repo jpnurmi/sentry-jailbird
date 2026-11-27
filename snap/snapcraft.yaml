@@ -1,0 +1,38 @@
+name: sentry-jailbird
+version: '0.1'
+summary: Sentry Flutter native backend in a strict snap
+description: |
+  A minimal Flutter app for verifying the sentry-native native backend in a
+  strictly confined snap.
+
+base: core24
+confinement: strict
+grade: devel
+
+apps:
+  sentry-jailbird:
+    command: sentry_jailbird
+    extensions: [gnome]
+    plugs: [network]
+
+parts:
+  sentry-native:
+    source: https://github.com/getsentry/sentry-native.git
+    # source-tag: 1.0.0-beta.2
+    source-branch: jpnurmi/fix/native-sandbox
+    source-depth: 1
+    source-submodules: []
+    plugin: nil
+    override-build: |
+      mkdir -p $CRAFT_PART_INSTALL/sentry-native
+      cp -a $CRAFT_PART_SRC/. $CRAFT_PART_INSTALL/sentry-native/
+    prime: [-sentry-native]
+
+  sentry-jailbird:
+    after: [sentry-native]
+    source: .
+    plugin: flutter
+    flutter-target: lib/main.dart
+    build-environment:
+      - SENTRY_NATIVE_BACKEND: native
+      - SENTRY_NATIVE_SOURCE_DIR: $CRAFT_STAGE/sentry-native

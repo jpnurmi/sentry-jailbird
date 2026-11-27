@@ -1,0 +1,32 @@
+name: sentry_jailbird
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  sentry_flutter:
+    git:
+      url: https://github.com/getsentry/sentry-dart
+      ref: jpnurmi/feat/native-backend
+      path: packages/flutter
+
+dependency_overrides:
+  sentry:
+    git:
+      url: https://github.com/getsentry/sentry-dart
+      ref: jpnurmi/feat/native-backend
+      path: packages/dart
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
